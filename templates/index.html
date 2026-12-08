@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roamly AI | Smart Local Travel Planner</title>
+
+    <meta name="description" content="Discover destinations, generate personalized itineraries and plan your next adventure with Roamly AI.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Leaflet Map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        defer
+    ></script>
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+        defer
+    ></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">✦</span>
+            <span>roamly<span class="logo-accent">.</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#discover">Discover</a>
+            <a href="#planner">AI Planner</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-right">
+            <span class="ai-status">
+                <span class="status-dot"></span>
+                Smart Planner Online
+            </span>
+            <a href="#planner" class="nav-button">Plan a Trip ↗</a>
+        </div>
+
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">
+            ☰
+        </button>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span>✧</span>
+                    YOUR NEXT ADVENTURE STARTS HERE
+                </div>
+
+                <h1>
+                    The world is wide.
+                    <br>
+                    <span>Let's explore it.</span>
+                </h1>
+
+                <p>
+                    Discover incredible places, create personalized
+                    travel itineraries and plan your journey without
+                    the stress.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#planner" class="primary-button">
+                        Plan my journey <span>↗</span>
+                    </a>
+
+                    <a href="#discover" class="secondary-button">
+                        Explore destinations ↓
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>AI</strong>
+                        <span>Smart planning</span>
+                    </div>
+
+                    <div>
+                        <strong>∞</strong>
+                        <span>Travel possibilities</span>
+                    </div>
+
+                    <div>
+                        <strong>24/7</strong>
+                        <span>Your travel companion</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-image-container">
+
+                <div class="hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200"
+                        alt="Beautiful mountain lake surrounded by mountains"
+                    >
+
+                    <div class="image-overlay"></div>
+
+                    <div class="hero-image-caption">
+                        <span>✦ DESTINATION INSPIRATION</span>
+                        <h3>Find your own horizon.</h3>
+                    </div>
+                </div>
+
+                <div class="floating-card destination-float">
+                    <span class="float-icon">📍</span>
+                    <div>
+                        <strong>Discover somewhere new</strong>
+                        <span>Your next favourite place awaits.</span>
+                    </div>
+                </div>
+
+                <div class="floating-card ai-float">
+                    <span class="float-icon">✦</span>
+                    <div>
+                        <strong>Smart travel planning</strong>
+                        <span>Personalized for you.</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK VALUE STRIP -->
+        <section class="feature-strip">
+
+            <div class="feature-item">
+                <span class="feature-icon">✧</span>
+                <div>
+                    <strong>Smart Discovery</strong>
+                    <span>Explore destinations</span>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <span class="feature-icon">⌁</span>
+                <div>
+                    <strong>Personalized Routes</strong>
+                    <span>Plan your journey</span>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <span class="feature-icon">₹</span>
+                <div>
+                    <strong>Budget Planning</strong>
+                    <span>Travel within budget</span>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <span class="feature-icon">✦</span>
+                <div>
+                    <strong>Smart Itineraries</strong>
+                    <span>Make every day count</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DESTINATION DISCOVERY -->
+        <section class="discover-section section" id="discover">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">EXPLORE THE POSSIBILITIES</span>
+                    <h2>Places worth <span>discovering.</span></h2>
+                    <p>
+                        Get inspired by beautiful destinations
+                        around the Eastern Himalayas.
+                    </p>
+                </div>
+
+                <a href="#planner" class="text-link">
+                    Find my destination ↗
+                </a>
+            </div>
+
+
+            <div class="destination-grid">
+
+                <article class="destination-card">
+
+                    <div class="destination-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=900"
+                            alt="Himalayan mountain landscape"
+                        >
+                        <span class="destination-tag">MOUNTAINS</span>
+                    </div>
+
+                    <div class="destination-info">
+                        <div class="destination-location">
+                            <span>📍 West Bengal</span>
+                            <span>★ 4.8</span>
+                        </div>
+                        <h3>Darjeeling</h3>
+                        <p>Tea gardens, Himalayan views and timeless charm.</p>
+                        <div class="destination-bottom">
+                            <span>From ₹1,400 / day</span>
+                            <a href="#planner">Explore ↗</a>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <article class="destination-card">
+
+                    <div class="destination-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=900"
+                            alt="Green mountain landscape"
+                        >
+                        <span class="destination-tag">NATURE</span>
+                    </div>
+
+                    <div class="destination-info">
+                        <div class="destination-location">
+                            <span>📍 West Bengal</span>
+                            <span>★ 4.7</span>
+                        </div>
+                        <h3>Kalimpong</h3>
+                        <p>Peaceful hills, monasteries and scenic escapes.</p>
+                        <div class="destination-bottom">
+                            <span>From ₹1,200 / day</span>
+                            <a href="#planner">Explore ↗</a>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <article class="destination-card">
+
+                    <div class="destination-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
+                            alt="Beautiful lake in a mountain setting"
+                        >
+                        <span class="destination-tag">RELAXATION</span>
+                    </div>
+
+                    <div class="destination-info">
+                        <div class="destination-location">
+                            <span>📍 West Bengal</span>
+                            <span>★ 4.6</span>
+                        </div>
+                        <h3>Mirik</h3>
+                        <p>A tranquil lake surrounded by forests and tea gardens.</p>
+                        <div class="destination-bottom">
+                            <span>From ₹1,000 / day</span>
+                            <a href="#planner">Explore ↗</a>
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI TRAVEL PLANNER -->
+        <section class="planner-section section" id="planner">
+
+            <div class="planner-intro">
+                <span class="section-label">YOUR PERSONAL TRAVEL ASSISTANT</span>
+                <h2>Let's plan your <span>next journey.</span></h2>
+                <p>
+                    Tell us what you love. Our smart travel planner
+                    will help you discover a destination and build
+                    your personalized travel itinerary.
+                </p>
+            </div>
+
+
+            <div class="planner-layout">
+
+                <!-- TRAVEL INPUT FORM -->
+                <div class="planner-form-card">
+
+                    <div class="form-heading">
+                        <div>
+                            <span class="form-step">01 / YOUR PREFERENCES</span>
+                            <h3>Design your journey</h3>
+                        </div>
+                        <span class="form-icon">✦</span>
+                    </div>
+
+
+                    <form id="travelForm">
+
+                        <div class="form-group">
+                            <label for="origin">Starting location</label>
+
+                            <div class="input-wrapper">
+                                <span class="input-icon">📍</span>
+                                <input
+                                    type="text"
+                                    id="origin"
+                                    placeholder="e.g. Siliguri"
+                                    value="Siliguri"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="budget">Total budget (₹)</label>
+
+                                <div class="input-wrapper">
+                                    <span class="input-icon">₹</span>
+                                    <input
+                                        type="number"
+                                        id="budget"
+                                        value="5000"
+                                        min="500"
+                                        max="500000"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="days">Duration</label>
+
+                                <div class="input-wrapper">
+                                    <span class="input-icon">◷</span>
+                                    <select id="days">
+                                        <option value="1">1 day</option>
+                                        <option value="2">2 days</option>
+                                        <option value="3" selected>3 days</option>
+                                        <option value="4">4 days</option>
+                                        <option value="5">5 days</option>
+                                        <option value="6">6 days</option>
+                                        <option value="7">7 days</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="travelers">Number of travellers</label>
+
+                            <div class="input-wrapper">
+                                <span class="input-icon">♧</span>
+                                <input
+                                    type="number"
+                                    id="travelers"
+                                    min="1"
+                                    max="20"
+                                    value="2"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>What kind of experience do you want?</label>
+
+                            <p class="field-description">
+                                Choose one or more travel interests.
+                            </p>
+
+                            <div class="interest-grid">
+
+                                <label class="interest-option">
+                                    <input type="checkbox" name="interests" value="mountains" checked>
+                                    <span>🏔️ Mountains</span>
+                                </label>
+
+                                <label class="interest-option">
+                                    <input type="checkbox" name="interests" value="nature">
+                                    <span>🌿 Nature</span>
+                                </label>
+
+                                <label class="interest-option">
+                                    <input type="checkbox" name="interests" value="adventure">
+                                    <span>🧗 Adventure</span>
+                                </label>
+
+                                <label class="interest-option">
+                                    <input type="checkbox" name="interests" value="culture">
+                                    <span>🏛️ Culture</span>
+                                </label>
+
+                                <label class="interest-option">
+                                    <input type="checkbox" name="interests" value="relaxation">
+                                    <span>🌅 Relaxation</span>
+                                </label>
+
+                                <label class="interest-option">
+                                    <input type="checkbox" name="interests" value="romantic">
+                                    <span>❤️ Romantic</span>
+                                </label>
+
+                            </div>
+                        </div>
+
+
+                        <button type="submit" class="generate-button" id="generateBtn">
+                            <span>✦</span>
+                            Generate my travel plan
+                            <span class="button-arrow">↗</span>
+                        </button>
+
+                        <p class="form-note">
+                            ✧ Your journey starts with a few simple details.
+                        </p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- PLANNER INFORMATION PANEL -->
+                <div class="planner-side-panel">
+
+                    <div class="planner-side-top">
+                        <span class="side-kicker">✦ SMART TRAVEL PLANNING</span>
+                        <h3>Less planning.<br>More exploring.</h3>
+                        <p>
+                            Get a travel experience designed around
+                            your interests, time and budget.
+                        </p>
+                    </div>
+
+                    <div class="side-benefits">
+
+                        <div class="benefit">
+                            <span>01</span>
+                            <div>
+                                <strong>Discover</strong>
+                                <p>Find destinations that match you.</p>
+                            </div>
+                        </div>
+
+                        <div class="benefit">
+                            <span>02</span>
+                            <div>
+                                <strong>Plan</strong>
+                                <p>Build your own day-by-day itinerary.</p>
+                            </div>
+                        </div>
+
+                        <div class="benefit">
+                            <span>03</span>
+                            <div>
+                                <strong>Calculate</strong>
+                                <p>Understand your estimated travel costs.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="side-decoration">ROAM FREELY.</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOADING STATE -->
+        <section class="loading-section hidden" id="loadingSection">
+
+            <div class="loading-animation">✦</div>
+
+            <h3>Crafting your journey...</h3>
+
+            <p>
+                Finding destinations, organizing experiences
+                and calculating your travel budget.
+            </p>
+
+            <div class="loading-bar">
+                <span></span>
+            </div>
+
+        </section>
+
+
+        <!-- ERROR MESSAGE -->
+        <div class="error-message hidden" id="errorMessage" role="alert"></div>
+
+
+        <!-- RESULTS SECTION -->
+        <section class="results-section hidden" id="resultsSection">
+
+            <div class="results-header">
+                <div>
+                    <span class="section-label">YOUR PERSONALIZED JOURNEY</span>
+                    <h2>Your adventure <span>awaits.</span></h2>
+                </div>
+
+                <button class="outline-button" id="newPlanBtn">
+                    ↻ Create another plan
+                </button>
+            </div>
+
+
+            <!-- DESTINATION RESULT -->
+            <div class="result-destination-card">
+
+                <div class="result-destination-info">
+
+                    <span class="result-tag">✦ RECOMMENDED DESTINATION</span>
+
+                    <h2 id="resultDestination">Darjeeling</h2>
+
+                    <p class="result-location" id="resultRegion">
+                        📍 West Bengal
+                    </p>
+
+                    <p id="resultDescription">
+                        Discover beautiful mountain scenery and peaceful
+                        surroundings.
+                    </p>
+
+                    <div class="result-meta">
+                        <span>★ <strong id="resultRating">4.8</strong></span>
+                        <span>◷ <strong id="resultDays">3</strong> days</span>
+                        <span>♧ <strong id="resultTravelers">2</strong> travellers</span>
+                    </div>
+
+                    <button class="primary-button" id="saveTripBtn">
+                        ♡ Save this trip
+                    </button>
+
+                    <button class="secondary-button" id="downloadTripBtn">
+                        ↓ Download itinerary
+                    </button>
+
+                </div>
+
+                <div class="result-destination-image">
+                    <img
+                        id="resultImage"
+                        src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1000"
+                        alt="Recommended destination"
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- BUDGET RESULTS -->
+            <div class="result-section-heading">
+                <div>
+                    <span class="section-label">FINANCIAL OVERVIEW</span>
+                    <h3>Your travel budget</h3>
+                </div>
+            </div>
+
+
+            <div class="budget-overview">
+
+                <div class="budget-total-card">
+
+                    <span>ESTIMATED TOTAL</span>
+
+                    <h2 id="totalBudget">₹4,500</h2>
+
+                    <p id="budgetStatus">
+                        Estimated expenses for your journey.
+                    </p>
+
+                    <div class="budget-progress">
+                        <span id="budgetProgressBar"></span>
+                    </div>
+
+                    <div class="budget-progress-labels">
+                        <span>Estimated cost</span>
+                        <span id="userBudget">Budget: ₹5,000</span>
+                    </div>
+
+                </div>
+
+
+                <div class="budget-breakdown-card">
+
+                    <h4>Expense breakdown</h4>
+
+                    <div class="expense-row">
+                        <span>🚗 Transportation</span>
+                        <strong id="transportCost">₹500</strong>
+                    </div>
+
+                    <div class="expense-row">
+                        <span>🏨 Accommodation</span>
+                        <strong id="accommodationCost">₹1,680</strong>
+                    </div>
+
+                    <div class="expense-row">
+                        <span>🍽️ Food</span>
+                        <strong id="foodCost">₹1,260</strong>
+                    </div>
+
+                    <div class="expense-row">
+                        <span>🎟️ Activities</span>
+                        <strong id="activityCost">₹840</strong>
+                    </div>
+
+                    <div class="expense-row">
+                        <span>🛍️ Miscellaneous</span>
+                        <strong id="miscCost">₹420</strong>
+                    </div>
+
+                    <div class="expense-row expense-total">
+                        <span>Total estimated expense</span>
+                        <strong id="breakdownTotal">₹4,700</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ITINERARY -->
+            <div class="result-section-heading">
+                <div>
+                    <span class="section-label">YOUR TRAVEL SCHEDULE</span>
+                    <h3>Explore, one day at a time.</h3>
+                </div>
+            </div>
+
+            <div class="itinerary-container" id="itineraryContainer">
+
+                <!-- Generated itinerary will appear here -->
+
+            </div>
+
+
+            <!-- MAP SECTION -->
+            <div class="result-section-heading map-heading">
+                <div>
+                    <span class="section-label">EXPLORE THE LOCATION</span>
+                    <h3>Your destination on the map</h3>
+                </div>
+            </div>
+
+            <div class="map-card">
+                <div id="travelMap"></div>
+                <div class="map-caption">
+                    <span>📍</span>
+                    <span id="mapLocation">Destination location</span>
+                </div>
+            </div>
+
+
+            <p class="estimate-disclaimer">
+                Note: All budget calculations are approximate estimates.
+                Actual expenses may vary depending on transport,
+                accommodation, season and personal choices.
+            </p>
+
+        </section>
+
+
+        <!-- SAVED TRIPS -->
+        <section class="saved-section section" id="savedTrips">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR TRAVEL COLLECTION</span>
+                    <h2>Saved <span>journeys.</span></h2>
+                    <p>Keep your favorite travel plans in one place.</p>
+                </div>
+            </div>
+
+            <div class="saved-trips-grid" id="savedTripsContainer">
+
+                <div class="empty-saved-state">
+                    <span>♡</span>
+                    <h3>No saved journeys yet</h3>
+                    <p>Your saved travel plans will appear here.</p>
+                    <a href="#planner">Plan your first trip ↗</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section section" id="about">
+
+            <div class="about-content">
+
+                <span class="section-label">TRAVEL SMARTER</span>
+
+                <h2>Every journey deserves<br>
+                    <span>a great beginning.</span>
+                </h2>
+
+                <p>
+                    Roamly combines smart travel recommendations,
+                    itinerary planning, route visualization and
+                    budget estimation to make travel planning
+                    simpler and more accessible.
+                </p>
+
+                <a href="#planner" class="primary-button">
+                    Start planning ↗
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <a href="#home" class="logo footer-logo">
+                <span class="logo-icon">✦</span>
+                <span>roamly<span class="logo-accent">.</span></span>
+            </a>
+
+            <p>
+                Discover more. Worry less. Travel freely.
+            </p>
+
+            <a href="#home" class="back-top">Back to top ↑</a>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>© 2026 Roamly AI. All rights reserved.</span>
+
+            <span>Made for curious travellers. ✦</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
